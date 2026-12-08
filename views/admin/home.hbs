@@ -1,0 +1,87 @@
+<h1 class="h3 fw-bold mb-4"><i class="bi bi-speedometer2 text-danger"></i> Dashboard</h1>
+
+<div class="row g-3">
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted"><i class="bi bi-receipt"></i> Pedidos</h2>
+        <div class="d-flex justify-content-between mt-3">
+          <div>
+            <div class="fs-2 fw-bold">{{stats.totalOrders}}</div>
+            <small class="text-muted">Desde el inicio</small>
+          </div>
+          <div class="text-end">
+            <div class="fs-2 fw-bold text-danger">{{stats.todayOrders}}</div>
+            <small class="text-muted">Hoy</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted"><i class="bi bi-shop"></i> Comercios</h2>
+        <div class="d-flex justify-content-between mt-3">
+          <div>
+            <div class="fs-2 fw-bold text-success">{{stats.activeCommerces}}</div>
+            <small class="text-muted">Activos</small>
+          </div>
+          <div class="text-end">
+            <div class="fs-2 fw-bold text-secondary">{{stats.inactiveCommerces}}</div>
+            <small class="text-muted">Inactivos</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted"><i class="bi bi-people"></i> Clientes</h2>
+        <div class="d-flex justify-content-between mt-3">
+          <div>
+            <div class="fs-2 fw-bold text-success">{{stats.activeClients}}</div>
+            <small class="text-muted">Activos</small>
+          </div>
+          <div class="text-end">
+            <div class="fs-2 fw-bold text-secondary">{{stats.inactiveClients}}</div>
+            <small class="text-muted">Inactivos</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted"><i class="bi bi-bicycle"></i> Delivery</h2>
+        <div class="d-flex justify-content-between mt-3">
+          <div>
+            <div class="fs-2 fw-bold text-success">{{stats.activeDeliveries}}</div>
+            <small class="text-muted">Activos</small>
+          </div>
+          <div class="text-end">
+            <div class="fs-2 fw-bold text-secondary">{{stats.inactiveDeliveries}}</div>
+            <small class="text-muted">Inactivos</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted"><i class="bi bi-box-seam"></i> Productos</h2>
+        <div class="fs-2 fw-bold mt-3">{{stats.totalProducts}}</div>
+        <small class="text-muted">Productos creados</small>
+      </div>
+    </div>
+  </div>
+
+</div>

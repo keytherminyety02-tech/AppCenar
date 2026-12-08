@@ -1,0 +1,16 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card border-0 shadow-sm text-center">
+      <div class="card-body p-5">
+        <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem; color: #f97316;"></i>
+        <h1 class="h5 fw-bold mt-3">¿Está seguro que desea eliminar esta dirección?</h1>
+        <p class="text-muted mb-4">Dirección: <strong>{{address.name}}</strong></p>
+
+        <form action="/client/addresses/{{address._id}}/delete" method="POST" class="d-flex justify-content-center gap-3">
+          <a href="/client/addresses" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-danger">Aceptar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

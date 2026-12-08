@@ -1,0 +1,27 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <a href="/commerce/home" class="btn btn-secondary mb-3"><i class="bi bi-arrow-left"></i> Volver</a>
+
+    {{> orderDetail}}
+
+    {{#if order.delivery}}
+      <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body">
+          <i class="bi bi-bicycle text-danger"></i>
+          Delivery asignado: <strong>{{order.delivery.firstName}} {{order.delivery.lastName}}</strong>
+          ({{order.delivery.phone}})
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if (eq order.status "pending")}}
+      <form action="/commerce/orders/{{order._id}}/assign-delivery" method="POST" class="mt-3">
+        <button type="submit" class="btn btn-danger w-100 py-2">
+          <i class="bi bi-bicycle"></i> Asignar delivery
+        </button>
+      </form>
+    {{/if}}
+
+  </div>
+</div>

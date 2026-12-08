@@ -1,0 +1,29 @@
+<h1 class="h3 fw-bold mb-4"><i class="bi bi-heart text-danger"></i> Mis favoritos</h1>
+
+{{#if commerces.length}}
+  <div class="row g-3">
+    {{#each commerces}}
+      <div class="col-6 col-md-4 col-xl-3">
+        <div class="card border-0 shadow-sm card-hover h-100 overflow-hidden">
+          <a href="/client/commerces/{{_id}}/catalog">
+            <img src="{{logo}}" alt="{{commerceName}}" class="img-cover">
+          </a>
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">{{commerceName}}</h2>
+            <form action="/client/favorites/{{_id}}/toggle" method="POST">
+              <input type="hidden" name="redirect" value="/client/favorites">
+              <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                <i class="bi bi-heartbreak"></i> Quitar de favoritos
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-heart fs-1"></i>
+    <p class="mt-2 mb-0">No tienes comercios favoritos. Márcalos con el corazón en el listado de comercios.</p>
+  </div>
+{{/if}}

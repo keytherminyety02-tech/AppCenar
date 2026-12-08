@@ -1,0 +1,42 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-4"><i class="bi bi-person-circle text-danger"></i> Mi perfil</h1>
+
+        <form action="{{action}}" method="POST" enctype="multipart/form-data">
+          <div class="text-center mb-3">
+            <img src="{{form.profileImage}}" alt="Foto de perfil" class="rounded-circle border shadow-sm"
+                 style="width: 110px; height: 110px; object-fit: cover;">
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="firstName">Nombre</label>
+              <input type="text" class="form-control" id="firstName" name="firstName" value="{{form.firstName}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="lastName">Apellido</label>
+              <input type="text" class="form-control" id="lastName" name="lastName" value="{{form.lastName}}" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="phone">Teléfono</label>
+            <input type="text" class="form-control" id="phone" name="phone" value="{{form.phone}}" required>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="profileImage">Foto de perfil (opcional)</label>
+            <input type="file" class="form-control" id="profileImage" name="profileImage" accept="image/*">
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="{{backUrl}}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+            <button type="submit" class="btn btn-danger"><i class="bi bi-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

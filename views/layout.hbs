@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{#if title}}{{title}} | {{/if}}AppCenar</title>
+
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+
+  <!-- Fuente Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Íconos de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Brillos de color del fondo -->
+  <div class="bg-glow glow-blue"></div>
+  <div class="bg-glow glow-purple"></div>
+  <div class="bg-glow glow-orange"></div>
+
+  {{#if isLoggedIn}}
+
+    <!-- Barra superior -->
+    <header class="app-topbar">
+      <div class="container-fluid px-3 px-lg-4 d-flex align-items-center justify-content-between py-2">
+        <a href="/" class="brand">
+          <img src="/img/logo.svg" alt="Logo de AppCenar"
+               style="width: 42px; height: 42px; filter: drop-shadow(0 0 14px rgba(37, 99, 235, 0.55));">
+          <span class="brand-name">App<span>Cenar</span></span>
+        </a>
+        <span class="user-chip">
+          <i class="bi bi-person-circle"></i>
+          <span class="d-none d-sm-inline">{{user.displayName}}</span>
+          <span class="role-badge">{{roleLabel}}</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Botones izquierda | contenido | botones derecha -->
+    <div class="app-shell container-fluid px-3 px-lg-4">
+      <aside class="side side-left">
+        {{> sideMenu items=menu.left}}
+      </aside>
+
+      <main class="content-panel">
+        {{> messages}}
+        {{{body}}}
+      </main>
+
+      <aside class="side side-right">
+        {{> sideMenu items=menu.right}}
+      </aside>
+    </div>
+
+  {{else}}
+
+    <!-- Páginas sin sesión (login, registro, etc.) -->
+    <main class="guest-main container py-4 py-md-5">
+      {{> messages}}
+      {{{body}}}
+    </main>
+
+  {{/if}}
+
+  <footer class="app-footer">
+    <div class="footer-sign">
+      <i class="bi bi-code-slash"></i>
+      Proyecto de <strong>Keyther Minyety</strong>
+      <span class="dot">·</span>
+      Matrícula <strong>2025-1998</strong>
+    </div>
+    <small>AppCenar &copy; 2026 · ITLA</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

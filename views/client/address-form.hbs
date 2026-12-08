@@ -1,0 +1,30 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-4"><i class="bi bi-geo-alt text-danger"></i> {{title}}</h1>
+
+        <form action="{{action}}" method="POST">
+          <div class="mb-3">
+            <label class="form-label" for="name">Nombre de la dirección</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Ej: Casa, Trabajo"
+                   value="{{form.name}}" required>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="description">Descripción</label>
+            <input type="text" class="form-control" id="description" name="description"
+                   placeholder="Ej: Calle 5, #12, Los Mina, Santo Domingo Este" value="{{form.description}}" required>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="/client/addresses" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-save"></i> {{#if isEdit}}Guardar{{else}}Crear dirección{{/if}}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

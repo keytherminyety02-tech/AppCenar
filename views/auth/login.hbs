@@ -1,0 +1,64 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="text-center mb-4">
+      <img src="/img/logo.svg" alt="Logo de AppCenar"
+           style="width: 92px; height: 92px; display: block; margin: 0 auto 1rem; filter: drop-shadow(0 0 25px rgba(37, 99, 235, 0.6));">
+      <h1 class="login-brand">App<span>Cenar</span></h1>
+      <div class="login-subtitle">PEDIDOS A DOMICILIO</div>
+    </div>
+
+    <form action="/" method="POST">
+      <label class="login-label" for="userNameOrEmail"><i class="bi bi-person-fill"></i> USUARIO O CORREO</label>
+      <div class="login-input mb-3">
+        <i class="bi bi-person"></i>
+        <input type="text" id="userNameOrEmail" name="userNameOrEmail"
+               placeholder="Tu usuario o correo" value="{{old.userNameOrEmail}}" required>
+      </div>
+
+      <label class="login-label" for="loginPassword"><i class="bi bi-lock-fill"></i> CONTRASEÑA</label>
+      <div class="login-input mb-4">
+        <i class="bi bi-lock"></i>
+        <input type="password" id="loginPassword" name="password" placeholder="Tu contraseña" required>
+        <button type="button" class="toggle-pass" id="togglePass" title="Mostrar contraseña">
+          <i class="bi bi-eye"></i>
+        </button>
+      </div>
+
+      <button type="submit" class="btn-login w-100">
+        <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+      </button>
+    </form>
+
+    <div class="login-divider">¿No tienes cuenta?</div>
+
+    <div class="row g-2">
+      <div class="col-6">
+        <a href="/register" class="login-alt alt-green">
+          <i class="bi bi-person-plus"></i> Cliente o delivery
+        </a>
+      </div>
+      <div class="col-6">
+        <a href="/register-commerce" class="login-alt alt-purple">
+          <i class="bi bi-shop"></i> Comercio
+        </a>
+      </div>
+    </div>
+
+    <a href="/forgot-password" class="login-forgot">
+      <i class="bi bi-key"></i> ¿Olvidaste tu contraseña?
+    </a>
+
+  </div>
+</div>
+
+<script>
+  // Mostrar / ocultar la contraseña
+  document.getElementById("togglePass").addEventListener("click", function () {
+    const input = document.getElementById("loginPassword");
+    const icon = this.querySelector("i");
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    icon.className = isHidden ? "bi bi-eye-slash" : "bi bi-eye";
+  });
+</script>

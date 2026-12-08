@@ -1,0 +1,28 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 fw-bold mb-0"><i class="bi bi-bicycle text-danger"></i> Mis entregas</h1>
+
+  {{#if isAvailable}}
+    <span class="badge rounded-pill px-3 py-2 fs-6" style="background: #10b981;">
+      <i class="bi bi-circle-fill small"></i> Disponible
+    </span>
+  {{else}}
+    <span class="badge rounded-pill px-3 py-2 fs-6" style="background: #f97316;">
+      <i class="bi bi-circle-fill small"></i> Ocupado
+    </span>
+  {{/if}}
+</div>
+
+{{#if orders.length}}
+  <div class="row g-3">
+    {{#each orders}}
+      <div class="col-md-6 col-xl-4">
+        {{> orderCard baseUrl="/delivery/orders"}}
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-inbox fs-1"></i>
+    <p class="mt-2 mb-0">Todavía no te han asignado pedidos.</p>
+  </div>
+{{/if}}

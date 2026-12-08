@@ -1,0 +1,9 @@
+<nav class="side-menu">
+  {{#each items}}
+    <a href="{{href}}" class="menu-tile tile-{{color}} {{#if active}}active{{/if}}">
+      <span class="tile-icon"><i class="bi bi-{{icon}}"></i></span>
+      <span class="tile-title">{{label}}</span>
+      <span class="tile-desc">{{desc}}</span>
+    </a>
+  {{/each}}
+</nav>
